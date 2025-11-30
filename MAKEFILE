@@ -1,0 +1,39 @@
+ARTIFACT_SCHEDULER = scheduler
+ARTIFACT_CLIENT = client
+
+PLATFORM ?= x86_64
+BUILD_PROFILE ?= debug
+
+CONFIG_NAME = $(PLATFORM)-$(BUILD_PROFILE)
+OUTPUT_DIR = build/$(CONFIG_NAME)
+
+TARGET_SCHEDULER = $(OUTPUT_DIR)/$(ARTIFACT_SCHEDULER)
+TARGET_CLIENT   = $(OUTPUT_DIR)/$(ARTIFACT_CLIENT)
+
+CC = qcc -Vgcc_nto$(PLATFORM)
+LD = $(CC)
+
+LIBS +=
+
+CCFLAGS_all += -Wall -g -O0 -fno-builtin
+DEPS = -Wp,-MMD,$(@:%.o=%.d),-MT,$@
+
+$(OUTPUT_DIR)/%.o: src/%.c
+	@mkdir -p $(dir $@)
+	$(CC) -c $(DEPS) -o $@ $(CCFLAGS_all) $<
+
+$(TARGET_SCHEDULER): $(OUTPUT_DIR)/scheduler.o
+	@mkdir -p $(dir $@)
+	$(LD) -o $@ $^
+
+$(TARGET_CLIENT): $(OUTPUT_DIR)/client.o
+	@mkdir -p $(dir $@)
+	$(LD) -o $@ $^
+
+all: $(TARGET_SCHEDULER) $(TARGET_CLIENT)
+
+clean:
+	rm -rf build
+
+-include $(OUTPUT_DIR)/scheduler.d
+-include $(OUTPUT_DIR)/client.d
