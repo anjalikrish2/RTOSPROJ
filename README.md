@@ -11,7 +11,7 @@ The project consists of two major components:
 
 ## 📌 Features
 
-### ✅ Real-Time Scheduler (scheduler.c)
+###  Real-Time Scheduler (scheduler.c)
 - Creates a dedicated **message channel** for IPC.
 - Uses **periodic timers** that send **pulses** to the scheduler.
 - Stores all task metadata in **shared memory**.
@@ -39,7 +39,7 @@ The project consists of two major components:
 
 ---
 
-## 🧵 Interprocess Communication
+##  Interprocess Communication
 
 - **Clients → Scheduler:**  
   `MsgSend()` with message types:
@@ -54,7 +54,7 @@ The project consists of two major components:
 
 ---
 
-## 🚀 How to Build
+##  How to Build
 
 The project includes a **Makefile**.  
 In QNX terminal:
@@ -90,7 +90,7 @@ Exit
 
 ---
 
-## 🧪 Automated Test Scenario Includes:
+##  Automated Test Scenario Includes:
 - Adding multiple tasks with different periods  
 - Observing them run  
 - Adding a new dynamic task  
@@ -114,8 +114,8 @@ This is mainly for demonstration and debugging.
 
 ---
 
-## 📚 Summary
-This project demonstrates:
+##  Summary
+This demonstrates:
 - Real-time scheduling concepts  
 - Shared memory synchronization  
 - Handling periodic tasks  
@@ -126,6 +126,6 @@ Use this as a base to extend into more complex RTOS-like task managers, priority
 
 ---
 
-## ✨ Author
+##  Author
 Created as part of a real-time systems project.
 
